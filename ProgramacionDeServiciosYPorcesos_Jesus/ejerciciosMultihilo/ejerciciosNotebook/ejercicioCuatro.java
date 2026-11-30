@@ -1,15 +1,12 @@
 class ejercicioCuatro {
     public static class Almacen {
         private int producto = -1;
+
         private boolean disponible = false;
 
-        public synchronized void producir(int valor) {
+        public synchronized void producir(int valor) throws InterruptedException {
             while (disponible) {
-                try {
-                    wait();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
+                wait();
             }
             this.producto = valor;
             this.disponible = true;
@@ -17,13 +14,9 @@ class ejercicioCuatro {
             notifyAll();
         }
 
-        public synchronized int consumir() {
+        public synchronized int consumir() throws InterruptedException {
             while (!disponible) {
-                try {
-                    wait();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
+                wait();
             }
             this.disponible = false;
             System.out.println("Se ha consumido: " + producto);
@@ -33,7 +26,7 @@ class ejercicioCuatro {
     }
 
     public static class Productor implements Runnable {
-        private Almacen almacen;
+        private final Almacen almacen;
 
         public Productor(Almacen almacen) {
             this.almacen = almacen;
@@ -41,19 +34,19 @@ class ejercicioCuatro {
 
         @Override
         public void run() {
-            for (int i = 0; i < 5; i++) {
-                almacen.consumir();
-                try {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    almacen.producir(i);
                     Thread.sleep(200);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
                 }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
         }
     }
 
     public static class Consumidor implements Runnable {
-        private Almacen almacen;
+        private final Almacen almacen;
 
         public Consumidor(Almacen almacen) {
             this.almacen = almacen;
@@ -61,7 +54,14 @@ class ejercicioCuatro {
 
         @Override
         public void run() {
-
+            try {
+                for (int i = 0; i < 5; i++) {
+                    almacen.consumir();
+                    Thread.sleep(200);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
@@ -69,5 +69,9 @@ class ejercicioCuatro {
         Almacen almacen = new Almacen();
 
         Thread hiloProductor = new Thread(new Productor(almacen), "Productor");
+        Thread hiloConsumidor = new Thread(new Consumidor(almacen), "Consumidor");
+
+        hiloProductor.start();
+        hiloConsumidor.start();
     }
 }

@@ -1,94 +1,91 @@
 package com.example.practicarparaexamen;
 
-// Importaciones Android
-
 import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.TimePickerDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import java.util.Calendar;
 
-// Widgets
-// AndroidX
-// Java
-
 public class MainActivity extends AppCompatActivity {
-
-    Button btnMostrarDialogo;
-    private TextView tvResultado;
-
-    // ==========================================
-    // 2. MÉTODO ONCREATE
-    // ==========================================
+    private Button btnMostrarDialogo;
+    private TextView tvMensaje;
     private int contador = 0;
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
+    public boolean onContextItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.estudios) {
-            Toast.makeText(this, "Categoría: Estudios", Toast.LENGTH_SHORT).show();
+        if (id == R.id.ctx_limpiar) {
+            tvMensaje.setText("");
+            Toast.makeText(this, "Mensaje borrado", Toast.LENGTH_SHORT).show();
             return true;
-        } else if (id == R.id.trabajo) {
-            Toast.makeText(this, "Categoría: Trabajo", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.personal) {
-            Toast.makeText(this, "Categoría: Personal", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.otros) {
-            Toast.makeText(this, "Categoría: Otros", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.vaciar) {
-            Toast.makeText(this, "Vaciar agenda", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.acerca) {
-            Toast.makeText(this, "Acerca de", Toast.LENGTH_SHORT).show();
+        } else if (id == R.id.ctx_mayusculas) {
+            String textoActual = tvMensaje.getText().toString();
+            tvMensaje.setText(textoActual.toUpperCase());
+            Toast.makeText(this, "Convertido a mayúsculas", Toast.LENGTH_SHORT).show();
             return true;
         }
-        return super.onOptionsItemSelected(item);
+        return super.onContextItemSelected(item);
     }
 
+    // ==========================================
+    // 3. MÉTODO ONCREATE
+    // ==========================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
+
         btnMostrarDialogo = findViewById(R.id.btnMostrarDialogo);
-        btnMostrarDialogo.setOnClickListener(v -> {
-            mostrarDialogo();
+        btnMostrarDialogo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mostrarDialogo();
+            }
         });
 
-
         // ==========================================
-        // EJERCICIO 1. SALUDO
+        // EJERCICIO 1. SALUDO + POPUP MENU
         // ==========================================
-
         EditText etNombre = findViewById(R.id.etNombre);
         Button btnSaludar = findViewById(R.id.btnSaludar);
-        TextView tvMensaje = findViewById(R.id.tvMensaje);
+        tvMensaje = findViewById(R.id.tvMensaje);
+
+        // Registrar pulsación larga en tvMensaje para el Context Menu
+        registerForContextMenu(tvMensaje);
 
         btnSaludar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -96,22 +93,34 @@ public class MainActivity extends AppCompatActivity {
                 String nombre = etNombre.getText().toString();
 
                 if (nombre.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "El campo nombre está vacío", Toast.LENGTH_SHORT).show();
+                    NotificationManager notificacionNombreVacio = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                    String canalID = "canalBasico";
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        NotificationChannel canalNotificacion = new NotificationChannel(canalID, "Nombre Vacío", NotificationManager.IMPORTANCE_DEFAULT);
+                        notificacionNombreVacio.createNotificationChannel(canalNotificacion);
+                    }
+                    NotificationCompat.Builder constructorNotificacion = new NotificationCompat.Builder(MainActivity.this, canalID)
+                            .setSmallIcon(android.R.drawable.ic_dialog_info)
+                            .setContentTitle("Campo nombre vacío")
+                            .setContentText("El campo nombre esta vacío")
+                            .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+
+                    notificacionNombreVacio.notify(1, constructorNotificacion.build());
                 } else {
+                    tvMensaje.setTextSize(20);
                     tvMensaje.setText("Hola " + nombre + " !");
                     Toast.makeText(MainActivity.this, "Saludo correcto", Toast.LENGTH_SHORT).show();
                 }
+
             }
         });
-
         // ==========================================
-        // EJERCICIO 1. FIN SALUDO
+        // EJERCICIO 1. FIN SALUDO + POPUP MENU
         // ==========================================
 
         // ==========================================
         // EJERCICIO 2. BORRAR CON ALERTDIALOG
         // ==========================================
-
         Button btnBorrar = findViewById(R.id.btnBorrar);
 
         btnBorrar.setOnClickListener(new View.OnClickListener() {
@@ -126,17 +135,14 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         etNombre.setText("");
-
                         Toast.makeText(MainActivity.this, "Borrado", Toast.LENGTH_SHORT).show();
                     }
                 });
 
                 builder.setNegativeButton("No", null);
-
                 builder.create().show();
             }
         });
-
         // ==========================================
         // EJERCICIO 2. FIN DE BORRAR CON ALERTDIALOG
         // ==========================================
@@ -144,7 +150,6 @@ public class MainActivity extends AppCompatActivity {
         // ==========================================
         // EJERCICIO 3. SELECTOR DE FECHA
         // ==========================================
-
         Button btnFecha = findViewById(R.id.btnFecha);
         TextView tvFecha = findViewById(R.id.tvFecha);
 
@@ -162,7 +167,6 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                         int mesReal = month + 1;
-
                         tvFecha.setText("Fecha seleccionada: " + dayOfMonth + "/" + mesReal + "/" + year);
                     }
                 }, añoActual, mesActual, diaActual);
@@ -170,7 +174,6 @@ public class MainActivity extends AppCompatActivity {
                 datePicker.show();
             }
         });
-
         // ==========================================
         // EJERCICIO 3. FIN DE SELECTOR DE FECHA
         // ==========================================
@@ -178,7 +181,6 @@ public class MainActivity extends AppCompatActivity {
         // ==========================================
         // EJERCICIO 4. SELECTOR DE HORA
         // ==========================================
-
         Button btnHora = findViewById(R.id.btnHora);
         TextView tvHora = findViewById(R.id.tvHora);
 
@@ -200,7 +202,6 @@ public class MainActivity extends AppCompatActivity {
                 timerPicker.show();
             }
         });
-
         // ==========================================
         // EJERCICIO 4. FIN DE SELECTOR DE HORA
         // ==========================================
@@ -208,7 +209,6 @@ public class MainActivity extends AppCompatActivity {
         // ==========================================
         // EJERCICIO 5. APERTURA DE PÁGINA WEB
         // ==========================================
-
         Button btnNotificacion = findViewById(R.id.btnNotificacion);
 
         btnNotificacion.setOnClickListener(new View.OnClickListener() {
@@ -246,28 +246,39 @@ public class MainActivity extends AppCompatActivity {
         // ==========================================
         // EJERCICIO 6. FIN DE CONTADOR DE CLICKS
         // ==========================================
-
     }
 
     private void mostrarDialogo() {
-        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
-        alertDialogBuilder.setTitle("Confirmación?");
-        alertDialogBuilder.setMessage("Que acción quieres hacer?");
+        AlertDialog.Builder alertDialogBuilder = createAlertDialogBuilder();
 
-        alertDialogBuilder.setPositiveButton("Aceptar", (dialog, which) -> {
-            Toast.makeText(this, "Has pulsado Aceptar", Toast.LENGTH_SHORT).show();
+        alertDialogBuilder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(MainActivity.this, "Has pulsado Cancelar", Toast.LENGTH_SHORT).show();
+            }
         });
 
-        alertDialogBuilder.setNegativeButton("Cancelar", (dialog, which) -> {
-            Toast.makeText(this, "Has pulsado Cancelar", Toast.LENGTH_SHORT).show();
-        });
-
-        alertDialogBuilder.setNeutralButton("Más tarde", (dialog, which) -> {
-            Toast.makeText(this, "Has pulsado mas tarde", Toast.LENGTH_SHORT).show();
+        alertDialogBuilder.setNeutralButton("Más tarde", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(MainActivity.this, "Has pulsado mas tarde", Toast.LENGTH_SHORT).show();
+            }
         });
 
         alertDialogBuilder.show();
     }
 
+    private AlertDialog.Builder createAlertDialogBuilder() {
+        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
+        alertDialogBuilder.setTitle("Confirmación?");
+        alertDialogBuilder.setMessage("Que acción quieres hacer?");
 
+        alertDialogBuilder.setPositiveButton("Aceptar", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Toast.makeText(MainActivity.this, "Has pulsado Aceptar", Toast.LENGTH_SHORT).show();
+            }
+        });
+        return alertDialogBuilder;
+    }
 }

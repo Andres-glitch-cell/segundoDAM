@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -21,12 +22,6 @@
             </intent-filter>
 
         </activity>
-
-        <!-- Activity de los diálogos -->
-        <activity
-            android:name=".dialogosBotonesActivity"
-            android:exported="false" />
-
     </application>
 
 </manifest>

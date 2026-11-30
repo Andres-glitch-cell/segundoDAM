@@ -8,6 +8,11 @@ SDK_Java_Linux/
 # Gradle
 .gradle/
 **/build/
+**/bin/
+**/out/
+**/target/
+*.hprof
+hs_err_pid*.log
 
 # IDEs
 .idea/

@@ -32,7 +32,7 @@
         android:id="@+id/btnBorrar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Borrar todo">
+        android:text="Borrar Nombre">
 
     </Button>
 
@@ -91,7 +91,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
-        android:text="Contador: 0"
+        android:text="Contador de clicks: 0"
         android:textSize="22sp">
 
     </TextView>

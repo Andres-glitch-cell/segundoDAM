@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/opt_color"
+        android:title="Color de texto">
+        <menu>
+            <item
+                android:id="@+id/sub_rojo"
+                android:title="Rojo" />
+            <item
+                android:id="@+id/sub_azul"
+                android:title="Azul" />
+        </menu>
+    </item>
+    <item
+        android:id="@+id/opt_reset"
+        android:title="Resetear" />
+</menu>
