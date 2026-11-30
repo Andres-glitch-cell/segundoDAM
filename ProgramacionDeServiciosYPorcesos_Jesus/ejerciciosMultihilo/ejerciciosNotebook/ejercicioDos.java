@@ -17,9 +17,8 @@ public class ejercicioDos {
     public static class MiTareaRunnable implements Runnable {
         public void run() {
             try {
-                for (int i = 0; i <= 5; i++) {
-                    System.out.println("Iteración: " + i);
-                    Thread.currentThread().getName();
+                for (int i = 0; i < 5; i++) {
+                    System.out.println(Thread.currentThread().getName() + "Iteración: " + i);
                     Thread.sleep(500);
                 }
             } catch (InterruptedException e) {
@@ -29,7 +28,16 @@ public class ejercicioDos {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         MiTareaRunnable runnableUno = new MiTareaRunnable();
+        MiTareaRunnable runnableDos = new MiTareaRunnable();
+        Thread hiloRunnableUno = new Thread(runnableUno);
+        Thread hiloRunnableDos = new Thread(runnableDos);
+
+        hiloRunnableUno.start();
+        hiloRunnableDos.start();
+        hiloRunnableUno.join();
+        hiloRunnableDos.join();
+
     }
 }
