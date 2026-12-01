@@ -1,7 +1,8 @@
+// [IMPORTANT]: Entender Código
+
 class ejercicioCuatro {
     public static class Almacen {
         private int producto = -1;
-
         private boolean disponible = false;
 
         public synchronized void producir(int valor) throws InterruptedException {
