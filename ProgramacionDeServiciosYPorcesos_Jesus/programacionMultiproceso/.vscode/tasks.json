@@ -1,16 +1,70 @@
 {
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "Compilar y Ejecutar C",
-            "type": "shell",
-            "command": "gcc-bin ${fileBasename} && ./binarios/${fileBasenameNoExtension}",
-            "presentation": {
-                "reveal": "always",
-                "panel": "new",
-                "focus": true
-            },
-            "group": "none"
-        }
-    ]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C: compilar archivo activo",
+      "type": "process",
+      "command": "gcc",
+      "args": [
+        "-Wall",
+        "-Wextra",
+        "${file}",
+        "-o",
+        "${workspaceFolder}/binarios/${fileBasenameNoExtension}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "command": "wsl.exe",
+        "args": [
+          "--exec",
+          "bash",
+          "-c",
+          "cd \"$(wslpath -u \"$1\")\" && source=\"$(wslpath -u \"$2\")\" && source=\"$(realpath --relative-to \"$PWD\" \"$source\")\" && mkdir -p binarios && gcc -Wall -Wextra \"$source\" -o \"binarios/$3\"",
+          "vscode-task",
+          "${workspaceFolder}",
+          "${file}",
+          "${fileBasenameNoExtension}"
+        ]
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "C: compilar y ejecutar archivo activo",
+      "dependsOn": "C: compilar archivo activo",
+      "dependsOrder": "sequence",
+      "type": "process",
+      "command": "${workspaceFolder}/binarios/${fileBasenameNoExtension}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "command": "wsl.exe",
+        "args": [
+          "--exec",
+          "bash",
+          "-c",
+          "cd \"$(wslpath -u \"$1\")\" && exec \"./binarios/$2\"",
+          "vscode-task",
+          "${workspaceFolder}",
+          "${fileBasenameNoExtension}"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
 }

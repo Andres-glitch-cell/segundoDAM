@@ -1,5 +1,4 @@
 // [IMPORTANT]: Entender Código
-
 class ejercicioCuatro {
     public static class Almacen {
         private int producto = -1;
@@ -66,7 +65,7 @@ class ejercicioCuatro {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         Almacen almacen = new Almacen();
 
         Thread hiloProductor = new Thread(new Productor(almacen), "Productor");
@@ -74,5 +73,10 @@ class ejercicioCuatro {
 
         hiloProductor.start();
         hiloConsumidor.start();
+
+        hiloProductor.join();
+        hiloConsumidor.join();
+
+        System.out.println("Fin del Ejercicio Cuatro");
     }
 }

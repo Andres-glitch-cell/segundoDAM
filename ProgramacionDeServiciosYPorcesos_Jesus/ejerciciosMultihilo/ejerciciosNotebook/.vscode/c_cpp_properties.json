@@ -1,0 +1,29 @@
+{
+  "configurations": [
+    {
+      "name": "MSYS2",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "defines": [],
+      "compilerPath": "C:\\msys64\\usr\\bin\\gcc.exe",
+      "cStandard": "c11",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "windows-gcc-x64",
+      "windows": {
+        "includePath": [
+          "${workspaceFolder}/**",
+          "C:/msys64/usr/include/**",
+          "C:/msys64/usr/include/w32api/**",
+          "C:/msys64/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/include",
+          "C:/msys64/usr/lib/gcc/x86_64-pc-cygwin/16.2.0/include-fixed"
+        ]
+      },
+      "linux": {
+        "compilerPath": "/usr/bin/gcc",
+        "intelliSenseMode": "linux-gcc-x64"
+      }
+    }
+  ],
+  "version": 4
+}
