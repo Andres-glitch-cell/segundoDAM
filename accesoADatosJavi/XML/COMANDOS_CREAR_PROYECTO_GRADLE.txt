@@ -47,10 +47,10 @@ las dependencias.
 
    .\gradlew.bat build
 
-UBUNTU / LINUX (PowerShell 7)
+UBUNTU / LINUX (Bash)
 
-Requisitos: PowerShell 7 (comando pwsh), JDK 21 y acceso a Internet la primera
-vez. El script configura el wrapper Unix como ejecutable.
+Usa el script Bash; no necesitas PowerShell. Requisitos: JDK 21 y acceso a
+Internet la primera vez, para descargar Gradle y las dependencias.
 
 Si estas usando WSL y JAVA_HOME apunta a una ruta de Windows, borra ese valor y
 usa el JDK instalado en Linux:
@@ -62,7 +62,7 @@ usa el JDK instalado en Linux:
 Si el repositorio esta en el disco E: de Windows, desde Ubuntu/WSL:
 
    cd /mnt/e/backUpInsti-EXTERNALDISK/00_DAM/accesoADatosJavi/XML
-   pwsh ./crear-proyecto-gradle.ps1 -Name MiProyecto -Profile XmlSql
+   bash ./crear-proyecto-gradle.sh MiProyecto --profile XmlSql
    cd MiProyecto
    ./gradlew clean run
 
@@ -72,9 +72,9 @@ Para compilar sin ejecutar:
 
 En Linux tambien puedes seleccionar Base, Xml o Sql:
 
-   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoBase -Profile Base
-   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoXml -Profile Xml
-   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoSql -Profile Sql
+   bash ./crear-proyecto-gradle.sh ProyectoBase --profile Base
+   bash ./crear-proyecto-gradle.sh ProyectoXml --profile Xml
+   bash ./crear-proyecto-gradle.sh ProyectoSql --profile Sql
 
 DESTINO PERSONALIZADO
 
@@ -84,7 +84,7 @@ Windows:
 
 Linux:
 
-   pwsh ./crear-proyecto-gradle.ps1 -Name MiProyecto -Destination "$HOME/Proyectos/MiProyecto"
+   bash ./crear-proyecto-gradle.sh MiProyecto --destination "$HOME/Proyectos/MiProyecto"
 
 NOTAS
 
@@ -92,4 +92,4 @@ NOTAS
   la aplicacion.
 - Para conectar con MySQL, PostgreSQL u otra base, cambia el driver y la URL
   JDBC en build.gradle y en src/main/java/org/example/App.java.
-- En Ubuntu es necesario ejecutar el archivo .ps1 con PowerShell 7 (pwsh).
+- En Ubuntu usa crear-proyecto-gradle.sh; en Windows usa crear-proyecto-gradle.ps1.
