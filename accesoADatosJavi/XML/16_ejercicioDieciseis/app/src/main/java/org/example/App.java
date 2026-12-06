@@ -87,7 +87,7 @@ public class App { // Clase principal del programa
 
         PacienteListWrapper wrapper = new PacienteListWrapper(); // Crea un wrapper nuevo para escribir el XML
         wrapper.setPacientes(pacientes); // Le pasa la lista completa de pacientes (con el nuevo incluido)
-        Marshaller marshaller = ctxPacientes.createMarshaller(); // Crea el objeto que escribe XML
+        Marshaller marshaller = clasePacientes.createMarshaller(); // Crea el objeto que escribe XML
         marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true); // Activa la salida con sangrías para que el XML sea legible
         marshaller.marshal(wrapper, archivoPacientes); // Escribe el wrapper en pacientes.xml, sobrescribiendo el archivo
 

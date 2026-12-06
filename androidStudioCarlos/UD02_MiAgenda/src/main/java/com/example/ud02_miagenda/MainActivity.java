@@ -98,7 +98,10 @@ public class MainActivity extends AppCompatActivity {
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
                     if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        Tarea nuevaTarea = result.getData().getSerializableExtra("NUEVA_TAREA", Tarea.class);
+                        Intent data = result.getData();
+                        Tarea nuevaTarea = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                                ? data.getSerializableExtra("NUEVA_TAREA", Tarea.class)
+                                : (Tarea) data.getSerializableExtra("NUEVA_TAREA");
                         if (nuevaTarea != null) {
                             listaTareas.add(nuevaTarea);
                             actualizarEstadoAgenda();
