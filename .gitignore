@@ -39,3 +39,6 @@ Thumbs.db
 *.pem
 *.key
 *.keystore
+
+# Materiales PDF pendientes de autorización para publicación
+/ProgramacionDeServiciosYPorcesos_Jesus/ApartadosDeC/*.pdf
