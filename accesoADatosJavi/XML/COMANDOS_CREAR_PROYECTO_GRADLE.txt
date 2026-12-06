@@ -1,0 +1,95 @@
+GENERADOR DE PROYECTOS GRADLE (JAVA, XML Y SQL)
+
+El script crea el proyecto en una carpeta nueva con el nombre indicado. Si no
+se indica -Destination, la carpeta se crea junto al script. No sobrescribe una
+carpeta existente.
+
+Perfiles disponibles:
+  Base   - Java y Gradle, sin dependencias XML/SQL.
+  Xml    - JAXB con javax.
+  Sql    - JDBC con H2 en memoria.
+  XmlSql - XML/JAXB y SQL/H2. Es el perfil predeterminado.
+
+WINDOWS (PowerShell)
+
+Requisitos: JDK 21 y acceso a Internet la primera vez, para descargar Gradle y
+las dependencias.
+
+1. Abre PowerShell y ve a la carpeta XML:
+
+   cd "E:\backUpInsti-EXTERNALDISK\00_DAM\accesoADatosJavi\XML"
+
+2. Comprueba Java:
+
+   java -version
+
+3. Si PowerShell bloquea la ejecucion de scripts, habilitala solo para esta
+   ventana:
+
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+4. Crea el proyecto (XmlSql es el perfil predeterminado):
+
+   .\crear-proyecto-gradle.ps1 -Name MiProyecto
+
+   Tambien puedes elegir el perfil:
+
+   .\crear-proyecto-gradle.ps1 -Name ProyectoXml -Profile Xml
+   .\crear-proyecto-gradle.ps1 -Name ProyectoSql -Profile Sql
+   .\crear-proyecto-gradle.ps1 -Name ProyectoBase -Profile Base
+
+5. Entra en la carpeta creada y ejecuta:
+
+   cd .\MiProyecto
+   .\gradlew.bat clean run
+
+   Para compilar sin ejecutar:
+
+   .\gradlew.bat build
+
+UBUNTU / LINUX (PowerShell 7)
+
+Requisitos: PowerShell 7 (comando pwsh), JDK 21 y acceso a Internet la primera
+vez. El script configura el wrapper Unix como ejecutable.
+
+Si estas usando WSL y JAVA_HOME apunta a una ruta de Windows, borra ese valor y
+usa el JDK instalado en Linux:
+
+   unset JAVA_HOME
+   export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
+   export PATH="$JAVA_HOME/bin:$PATH"
+
+Si el repositorio esta en el disco E: de Windows, desde Ubuntu/WSL:
+
+   cd /mnt/e/backUpInsti-EXTERNALDISK/00_DAM/accesoADatosJavi/XML
+   pwsh ./crear-proyecto-gradle.ps1 -Name MiProyecto -Profile XmlSql
+   cd MiProyecto
+   ./gradlew clean run
+
+Para compilar sin ejecutar:
+
+   ./gradlew build
+
+En Linux tambien puedes seleccionar Base, Xml o Sql:
+
+   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoBase -Profile Base
+   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoXml -Profile Xml
+   pwsh ./crear-proyecto-gradle.ps1 -Name ProyectoSql -Profile Sql
+
+DESTINO PERSONALIZADO
+
+Windows:
+
+   .\crear-proyecto-gradle.ps1 -Name MiProyecto -Destination "D:\Proyectos\MiProyecto"
+
+Linux:
+
+   pwsh ./crear-proyecto-gradle.ps1 -Name MiProyecto -Destination "$HOME/Proyectos/MiProyecto"
+
+NOTAS
+
+- La plantilla SQL usa una base H2 en memoria: sus datos desaparecen al cerrar
+  la aplicacion.
+- Para conectar con MySQL, PostgreSQL u otra base, cambia el driver y la URL
+  JDBC en build.gradle y en src/main/java/org/example/App.java.
+- En Ubuntu es necesario ejecutar el archivo .ps1 con PowerShell 7 (pwsh).
