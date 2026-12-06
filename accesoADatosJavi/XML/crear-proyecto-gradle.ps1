@@ -11,6 +11,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$runningOnWindows = [System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT
 
 if ([string]::IsNullOrWhiteSpace($Destination)) {
     $target = Join-Path $PSScriptRoot $Name
@@ -24,10 +25,11 @@ if (Test-Path -LiteralPath $target) {
 }
 
 $wrapperProject = Join-Path $PSScriptRoot '16_ejercicioDieciseis'
+$sourceWrapperDirectory = Join-Path (Join-Path $wrapperProject 'gradle') 'wrapper'
 $wrapperFiles = @(
     (Join-Path $wrapperProject 'gradlew'),
     (Join-Path $wrapperProject 'gradlew.bat'),
-    (Join-Path $wrapperProject 'gradle\wrapper\gradle-wrapper.jar')
+    (Join-Path $sourceWrapperDirectory 'gradle-wrapper.jar')
 )
 
 foreach ($file in $wrapperFiles) {
@@ -175,8 +177,12 @@ build/
 '@
 
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
-$sourceDirectory = Join-Path $target 'src\main\java\org\example'
-$wrapperDirectory = Join-Path $target 'gradle\wrapper'
+$sourceDirectory = Join-Path $target 'src'
+$sourceDirectory = Join-Path $sourceDirectory 'main'
+$sourceDirectory = Join-Path $sourceDirectory 'java'
+$sourceDirectory = Join-Path $sourceDirectory 'org'
+$sourceDirectory = Join-Path $sourceDirectory 'example'
+$wrapperDirectory = Join-Path (Join-Path $target 'gradle') 'wrapper'
 
 New-Item -ItemType Directory -Path $sourceDirectory -Force | Out-Null
 New-Item -ItemType Directory -Path $wrapperDirectory -Force | Out-Null
@@ -184,6 +190,17 @@ New-Item -ItemType Directory -Path $wrapperDirectory -Force | Out-Null
 Copy-Item -LiteralPath $wrapperFiles[0] -Destination (Join-Path $target 'gradlew')
 Copy-Item -LiteralPath $wrapperFiles[1] -Destination (Join-Path $target 'gradlew.bat')
 Copy-Item -LiteralPath $wrapperFiles[2] -Destination (Join-Path $wrapperDirectory 'gradle-wrapper.jar')
+
+if (-not $runningOnWindows) {
+    $unixWrapper = Join-Path $target 'gradlew'
+    $wrapperContent = [System.IO.File]::ReadAllText($unixWrapper)
+    $wrapperContent = $wrapperContent.Replace("`r`n", "`n").Replace("`r", "`n")
+    [System.IO.File]::WriteAllText($unixWrapper, $wrapperContent, $utf8NoBom)
+    & chmod +x -- $unixWrapper
+    if ($LASTEXITCODE -ne 0) {
+        throw "No se pudo dar permiso de ejecución al wrapper: $unixWrapper"
+    }
+}
 
 [System.IO.File]::WriteAllText((Join-Path $target 'settings.gradle'), $settingsFile, $utf8NoBom)
 [System.IO.File]::WriteAllText((Join-Path $target 'build.gradle'), $buildFile, $utf8NoBom)
@@ -195,7 +212,12 @@ Copy-Item -LiteralPath $wrapperFiles[2] -Destination (Join-Path $wrapperDirector
 Write-Host "Proyecto creado: $target"
 Write-Host "Para compilar y ejecutar:"
 Write-Host "  cd `"$target`""
-Write-Host "  .\gradlew.bat run"
+if ($runningOnWindows) {
+    Write-Host '  .\gradlew.bat run'
+}
+else {
+    Write-Host '  ./gradlew run'
+}
 if ($includeSql) {
     Write-Host 'La plantilla SQL usa H2 en memoria; sus datos desaparecen al cerrar la aplicación.'
 }
