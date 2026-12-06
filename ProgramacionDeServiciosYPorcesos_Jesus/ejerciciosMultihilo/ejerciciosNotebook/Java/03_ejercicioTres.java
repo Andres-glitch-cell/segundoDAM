@@ -78,6 +78,8 @@ class ejercicioTres {
         ejecutarHiloDos.start();
         ejecutarHiloUno.join();
         ejecutarHiloDos.join();
-        System.out.println("Este mensaje esta hecho por el main con el getCuenta. \nLa suma total es de: " + objetoContador.getCuenta());
+
+        System.out.println("Este mensaje esta hecho por el main con el getCuenta. \nLa suma total es de: "
+                + objetoContador.getCuenta());
     }
 }

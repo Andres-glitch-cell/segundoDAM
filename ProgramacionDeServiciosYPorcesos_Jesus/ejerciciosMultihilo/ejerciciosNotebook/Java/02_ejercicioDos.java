@@ -1,4 +1,4 @@
-public class ejercicioDos {
+class ejercicioDos {
 
     public static class HiloUno extends Thread {
         @Override

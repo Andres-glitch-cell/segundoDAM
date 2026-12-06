@@ -7,7 +7,6 @@ class ejercicioUno {
                 System.out.println(i);
                 try {
                     Thread.sleep(1000);
-
                 } catch (InterruptedException e) {
                     System.err.println("Hilo interrumpido");
                 }

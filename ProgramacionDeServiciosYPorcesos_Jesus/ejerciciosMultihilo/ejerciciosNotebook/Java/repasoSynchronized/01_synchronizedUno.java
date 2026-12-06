@@ -1,6 +1,4 @@
-package repasocolabloqueawaitnotifysynchr;
-
-public class synchronizedUno {
+class synchronizedUno {
     public static class Taquilla {
         private int entradas = 10;
 
