@@ -12,13 +12,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appcraft.data.Badge
 import com.example.appcraft.viewmodel.AppViewModel
 
+/**
+ * ============================================================================
+ * PANTALLA EN KOTLIN: ProfileScreen (Estilo iOS Apple ID Profile)
+ * ============================================================================
+ * Perfil de usuario con diseño limpio estilo Apple ID.
+ * ============================================================================
+ */
 @Composable
 fun ProfileScreen(viewModel: AppViewModel) {
     val userXp by viewModel.userXp.collectAsState()
@@ -35,13 +41,12 @@ fun ProfileScreen(viewModel: AppViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
-        // User Profile Header
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                elevation = CardDefaults.cardElevation(4.dp)
+                elevation = CardDefaults.cardElevation(0.dp)
             ) {
                 Column(
                     modifier = Modifier
@@ -56,11 +61,11 @@ fun ProfileScreen(viewModel: AppViewModel) {
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Text(text = "👨‍💻", fontSize = 36.sp)
+                            Text(text = "🍎", fontSize = 36.sp)
                         }
                     }
                     Text(
-                        text = "Android Developer",
+                        text = "iOS Style Developer",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -84,15 +89,13 @@ fun ProfileScreen(viewModel: AppViewModel) {
             }
         }
 
-        // Badges Section
         item {
             Text(
-                text = "Achievements & Badges 🏆",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                text = "ACHIEVEMENTS",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
             )
-            Spacer(modifier = Modifier.height(12.dp))
         }
 
         items(badges) { badge ->
@@ -126,7 +129,7 @@ fun BadgeCard(badge: Badge) {
         colors = CardDefaults.cardColors(
             containerColor = if (badge.isUnlocked) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
         ),
-        elevation = CardDefaults.cardElevation(2.dp)
+        elevation = CardDefaults.cardElevation(0.dp)
     ) {
         Row(
             modifier = Modifier
@@ -136,19 +139,19 @@ fun BadgeCard(badge: Badge) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(
-                modifier = Modifier.size(50.dp),
+                modifier = Modifier.size(48.dp),
                 shape = CircleShape,
                 color = if (badge.isUnlocked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.outlineVariant
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = badge.iconEmoji, fontSize = 24.sp)
+                    Text(text = badge.iconEmoji, fontSize = 22.sp)
                 }
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = badge.title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = if (badge.isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(

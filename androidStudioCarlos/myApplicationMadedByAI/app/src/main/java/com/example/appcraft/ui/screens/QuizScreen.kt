@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,13 +34,13 @@ fun QuizScreen(viewModel: AppViewModel) {
     ) {
         Column {
             Text(
-                text = "Quiz Arena 🧠",
-                style = MaterialTheme.typography.headlineMedium,
+                text = "Quiz Arena",
+                style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = "Test your mobile development expertise and earn XP",
+                text = "Test your Java & Kotlin architecture expertise",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -52,17 +53,14 @@ fun QuizScreen(viewModel: AppViewModel) {
                     .padding(top = 40.dp),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                elevation = CardDefaults.cardElevation(4.dp)
+                elevation = CardDefaults.cardElevation(0.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text(
-                        text = "🎉",
-                        fontSize = 56.sp
-                    )
+                    Text(text = "🎉", fontSize = 56.sp)
                     Text(
                         text = "Quiz Completed!",
                         style = MaterialTheme.typography.headlineSmall,
@@ -89,22 +87,21 @@ fun QuizScreen(viewModel: AppViewModel) {
                 }
             }
         } else if (currentQuestion != null) {
-            // Progress tracker
             LinearProgressIndicator(
                 progress = { (currentIndex + 1).toFloat() / questions.size },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp)),
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp)),
                 color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                elevation = CardDefaults.cardElevation(4.dp)
+                elevation = CardDefaults.cardElevation(0.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),

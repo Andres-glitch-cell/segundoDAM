@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<empleados>
+    <empleado id="1">
+        <nombre>Ana López</nombre>
+        <departamento>Informática</departamento>
+        <sueldo>2400.0</sueldo>
+    </empleado>
+    <empleado id="2">
+        <nombre>Carlos Ruiz</nombre>
+        <departamento>Ventas</departamento>
+        <sueldo>1900.0</sueldo>
+    </empleado>
+    <empleado id="3">
+        <nombre>Marta Gómez</nombre>
+        <departamento>Informática</departamento>
+        <sueldo>2600.0</sueldo>
+    </empleado>
+</empleados>

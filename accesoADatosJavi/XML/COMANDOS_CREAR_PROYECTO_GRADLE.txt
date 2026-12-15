@@ -62,7 +62,7 @@ usa el JDK instalado en Linux:
 Si el repositorio esta en el disco E: de Windows, desde Ubuntu/WSL:
 
    cd /mnt/e/backUpInsti-EXTERNALDISK/00_DAM/accesoADatosJavi/XML
-   bash ./crear-proyecto-gradle.sh MiProyecto --profile XmlSql
+   bash ./crear-proyecto-gradle.sh recuperacionExamenUno --profile XmlSql
    cd MiProyecto
    ./gradlew clean run
 

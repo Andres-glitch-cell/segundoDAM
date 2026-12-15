@@ -1,6 +1,7 @@
 package com.example.appcraft.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,11 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.appcraft.viewmodel.AppViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -23,11 +22,11 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
     val config by viewModel.playgroundConfig.collectAsState()
 
     val colors = listOf(
-        Color(0xFF1976D2),
-        Color(0xFFE91E63),
-        Color(0xFF00897B),
-        Color(0xFFFF9800),
-        Color(0xFF673AB7)
+        Color(0xFF007AFF),
+        Color(0xFFFF3B30),
+        Color(0xFF34C759),
+        Color(0xFFFF9500),
+        Color(0xFFAF52DE)
     )
 
     val selectedCardColor = colors[config.backgroundColorIndex]
@@ -42,28 +41,25 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
     ) {
         Column {
             Text(
-                text = "Live Compose Playground 🎨",
-                style = MaterialTheme.typography.headlineMedium,
+                text = "Playground",
+                style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = "Customize UI properties and preview them instantly in real time",
+                text = "Live Jetpack Compose UI Sandbox",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
-        // Live Preview Box
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp),
+                .height(200.dp),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
-            elevation = CardDefaults.cardElevation(8.dp)
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(0.dp)
         ) {
             Box(
                 modifier = Modifier
@@ -74,21 +70,14 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
                 Box(
                     modifier = Modifier
                         .padding(config.paddingDp.dp)
-                        .then(
-                            if (config.showShadow) {
-                                Modifier.shadow(8.dp, RoundedCornerShape(config.cornerRadiusDp.dp))
-                            } else {
-                                Modifier
-                            }
-                        )
                         .clip(RoundedCornerShape(config.cornerRadiusDp.dp))
                         .background(selectedCardColor)
                         .padding(24.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = config.titleText.ifEmpty { "Hello Compose" },
-                        style = MaterialTheme.typography.headlineSmall,
+                        text = config.titleText.ifEmpty { "Apple Style UI" },
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
@@ -96,7 +85,6 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
             }
         }
 
-        // Controls Section
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -107,24 +95,21 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Text(
-                    text = "Customization Controls",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
+                    text = "CUSTOMIZATION CONTROLS",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                // Title Text Field
                 OutlinedTextField(
                     value = config.titleText,
-                    onValueChange = { newText ->
-                        viewModel.updatePlayground { it.copy(titleText = newText) }
+                    onValueChange = { newVal ->
+                        viewModel.updatePlayground { it.copy(titleText = newVal) }
                     },
-                    label = { Text("Card Label") },
+                    label = { Text("Label Text") },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 )
 
-                // Padding Slider
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -143,7 +128,6 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
                     )
                 }
 
-                // Corner Radius Slider
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -162,9 +146,8 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
                     )
                 }
 
-                // Color Picker Row
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Accent Color", style = MaterialTheme.typography.bodyMedium)
+                    Text("Tint Color", style = MaterialTheme.typography.bodyMedium)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -175,11 +158,11 @@ fun PlaygroundScreen(viewModel: AppViewModel) {
                                     .size(40.dp)
                                     .clip(RoundedCornerShape(20.dp))
                                     .clickable {
-                                        viewModel.updatePlayground { it.copy(backgroundColorIndex = index) },
+                                        viewModel.updatePlayground { it.copy(backgroundColorIndex = index) }
                                         viewModel.addXp(5)
                                     },
                                 color = color,
-                                tonalElevation = if (config.backgroundColorIndex == index) 8.dp else 0.dp
+                                tonalElevation = if (config.backgroundColorIndex == index) 4.dp else 0.dp
                             ) {}
                         }
                     }

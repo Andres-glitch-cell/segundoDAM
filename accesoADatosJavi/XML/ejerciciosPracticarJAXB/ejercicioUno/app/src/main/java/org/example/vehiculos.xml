@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<vehiculos>
+    <vehiculo matricula="1234-ABC">
+        <marca>Ford</marca>
+        <modelo>EcoSport</modelo>
+        <precio>23000.0</precio>
+        <electrico>false</electrico>
+    </vehiculo>
+    <vehiculo matricula="5678-ABC">
+        <marca>Tesla</marca>
+        <modelo>Model 3</modelo>
+        <precio>28900.0</precio>
+        <electrico>true</electrico>
+    </vehiculo>
+</vehiculos>

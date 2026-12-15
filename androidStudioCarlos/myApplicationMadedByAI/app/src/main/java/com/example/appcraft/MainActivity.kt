@@ -16,10 +16,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import com.example.appcraft.ui.screens.*
 import com.example.appcraft.ui.theme.AppCraftTheme
 import com.example.appcraft.viewmodel.AppViewModel
 
+/**
+ * ============================================================================
+ * ACTIVITY PRINCIPAL EN KOTLIN: MainActivity (Estilo iOS TabBar)
+ * ============================================================================
+ * Inicializa la app con el tema Cupertino de Apple y la navegación inferior.
+ * ============================================================================
+ */
 class MainActivity : ComponentActivity() {
 
     private val viewModel: AppViewModel by viewModels()
@@ -61,7 +69,7 @@ fun MainAppScreen(viewModel: AppViewModel) {
             if (detailLessonId == null) {
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 8.dp
+                    tonalElevation = 0.dp
                 ) {
                     items.forEach { screen ->
                         NavigationBarItem(

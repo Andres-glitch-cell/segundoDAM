@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<vehiculos>
+    <vehiculo matricula="1234-ABC">
+        <electrico>true</electrico>
+        <marca>Tesla</marca>
+        <modelo>Modelo 1</modelo>
+        <precio>29900.0</precio>
+    </vehiculo>
+    <vehiculo matricula="5678-DFG">
+        <electrico>false</electrico>
+        <marca>Audi</marca>
+        <modelo>Modelo2</modelo>
+        <precio>129900.0</precio>
+    </vehiculo>
+</vehiculos>

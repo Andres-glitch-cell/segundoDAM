@@ -1,0 +1,59 @@
+================================================================================
+INFORME DE AUDITORÍA Y ORGANIZACIÓN DEL PROYECTO (2º DAM)
+================================================================================
+Fecha: Actualización y Revisión Profunda de Proyectos Gradle y SDKs
+Autor: Agente IA de Desarrollo Android / DAM
+Repositorio: 00_DAM (Segundo de Desarrollo de Aplicaciones Multiplataforma)
+
+--------------------------------------------------------------------------------
+1. RESUMEN DE LA ESTRUCTURA DE CARPETAS Y CONTENIDOS REVISADOS
+--------------------------------------------------------------------------------
+Se ha inspeccionado exhaustivamente cada módulo y subcarpeta del proyecto:
+
+- 📱 androidStudioCarlos/ (Programación Multimedia y Dispositivos Móviles)
+  * Contiene los proyectos Android desarrollados en Jetpack Compose y XML/Java (UD02 y Exámenes):
+    - :practicarparaexamen (Módulo de repaso y preparación de exámenes Android)
+    - :UD02_Calculadora (Calculadora Android - Verificado y testeado con Gradle)
+    - :UD02_Dialogs (Diálogos y Notificaciones)
+    - :UD02_EditText (Controles de entrada de texto)
+    - :UD02_Layouts (Estructuras de diseño y ConstraintLayout)
+    - :UD02_MiAgenda (Agenda personal con recursos y apuntes UD02)
+    - :UD02_Notificaciones (Gestión de notificaciones - Verificado con Gradle)
+    - :UD02_TextView (Gestión de textos y vistas)
+
+- 🗄️ accesoADatosJavi/ (Acceso a Datos)
+  * Agrupa el persistencia y gestión de información:
+    - BaseDatos/: Ejercicios de JDBC/SQL (Ejercicios 05 a 11, simulacros y exámenes oficiales).
+    - XML/: Procesamiento de XML, DOM/SAX y JAXB (ejercicios del 12 al 17, examen Stardew Valley).
+    - Ficheros/: Ejercicios de E/S en Java (ficheros de texto, El Quijote, streams).
+    - examenJavi/: Estructuras de examen SQL y XML.
+    - Apuntes teóricos en PDF de las unidades de Ficheros, Bases de Datos y XML.
+
+- ⚙️ ProgramacionDeServiciosYPorcesos_Jesus/ (Programación de Servicios y Procesos)
+  * Concurrencia, hilos, procesos y redes:
+    - ApartadosDeC/ y programacionMultiproceso/: Programas en C (multiproceso, tuberías, fork, scripts de ejecución en Bash/PowerShell).
+    - ejerciciosMultihilo/ y waitNotifyAll/: Sincronización de hilos en Java (ejemplos de Runnable, hilos, monitor/wait-notify).
+    - maquinaTragaperras/: Aplicación Java Swing interactiva con hilos gráficos de rodillos.
+    - Apuntes teóricos en PDF sobre sockets, gestión de servicios, planificación de procesos y programación segura.
+
+- 🎨 disenoInterfacesAlex/ (Desarrollo de Interfaces)
+  * eclipseSwing/DemoSwing/: Aplicación de escritorio Java Swing desarrollada en entorno Eclipse.
+
+- ☕ practicarJavaVSCode/
+  * Pruebas y algoritmos rápidos en Java.
+
+- 🛠️ Entornos de Desarrollo y SDKs Locales (Soporte Multiplataforma)
+  * SDK_AndroidStudio/: Plataformas, emuladores y build-tools de Android.
+  * SDK_Java/ & SDK_Java_Windows/: Entornos OpenJDK (JDK 25) para Linux y Windows.
+  * instalar_sdk_java_linux.sh: Script automatizado para configurar JDK en Linux.
+
+--------------------------------------------------------------------------------
+2. CORRECCIONES Y AJUSTES CRÍTICOS REALIZADOS
+--------------------------------------------------------------------------------
+- Estandarización de `local.properties`:
+  * Se han revisado y corregido todos los archivos `local.properties` de los subproyectos Android en `androidStudioCarlos/`.
+  * Se ha solucionado una discrepancia crítica donde algunos módulos apuntaban a rutas de Linux (`/home/andfersal/...`) o SDKs internos obsoletos, lo que provocaba conflictos con la variable de entorno `ANDROID_HOME` (`C:\Android\Sdk`).
+  * Todos los subproyectos ahora apuntan uniformemente a `sdk.dir=C\:\\Android\\Sdk`, garantizando compilaciones y pruebas unitarias exitosas (`BUILD SUCCESSFUL`).
+- Validación de Compilación:
+  * Probados y verificados con éxito mediante Gradle Wrapper los módulos `:practicarparaexamen`, `:UD02_Calculadora` y `:UD02_Notificaciones`.
+================================================================================
