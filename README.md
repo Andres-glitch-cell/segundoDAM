@@ -28,7 +28,6 @@
 [📖 Resumen Ejecutivo](#-resumen-ejecutivo-y-objetivos-del-curso) •
 [🏗️ Arquitectura y Patrones](#-arquitectura-de-software-y-patrones-de-diseño) •
 [📚 Módulos Académicos](#-módulos-académicos-y-desglose-de-prácticas) •
-[💻 Ejemplos de Código](#-ejemplos-técnicos-y-fragmentos-de-código) •
 [🛠️ Requisitos y Entorno](#-requisitos-del-sistema-y-configuración-de-sdk) •
 [🌳 Árbol Estructural](#-árbol-estructural-completo) •
 [🚀 Guía de Compilación](#-guía-de-compilación-y-ejecución) •
@@ -94,54 +93,6 @@ Concurrencia, hilos y sistemas operativos:
 
 ---
 
-## 💻 Ejemplos Técnicos y Fragmentos de Código
-
-### A. Concurrencia y Sincronización en Java (PSP)
-```java
-public class MonitorEjemplo {
-    private boolean turno = false;
-
-    public synchronized void tareaProductor() throws InterruptedException {
-        while (turno) {
-            wait();
-        }
-        System.out.println("Productor ejecutando...");
-        turno = true;
-        notifyAll();
-    }
-}
-```
-
-### B. Mapeo Objeto-XML con JAXB (Acceso a Datos)
-```java
-@XmlRootElement(name = "empleado")
-@XmlAccessorType(XmlAccessType.FIELD)
-public class Empleado {
-    private String nombre;
-    private double salario;
-
-    // Getters, setters y constructores
-}
-```
-
-### C. Creación de Procesos con Fork en C (PSP)
-```c
-#include <stdio.h>
-#include <unistd.h>
-
-int main() {
-    pid_t pid = fork();
-    if (pid == 0) {
-        printf("Proceso Hijo (PID: %d)\n", getpid());
-    } else if (pid > 0) {
-        printf("Proceso Padre (PID: %d)\n", getpid());
-    }
-    return 0;
-}
-```
-
----
-
 ## 🛠️ Requisitos del Sistema y Configuración de SDK
 
 - **IDE Principal**: Android Studio (Jellyfish / Iguana o superior) y IntelliJ IDEA Ultimate / VS Code.
@@ -186,7 +137,7 @@ int main() {
 ├── 📜 instalar_sdk_java_linux.sh                        # Automatizador de JDK para Linux
 ├── 🚫 .gitignore                                        # Exclusiones de compilación, builds y claves .pem
 ├── ⚖️ LICENSE                                           # Licencia MIT
-└── 📘 README.md                                         # Documentación principal del repositorio
+└── 📘 README.md                                         # Documentation principal del repositorio
 ```
 
 ---
