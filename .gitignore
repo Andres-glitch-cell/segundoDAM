@@ -1,4 +1,3 @@
-
 # SDK
 SDK_AndroidStudio/
 SDK_Java/
@@ -14,7 +13,7 @@ SDK_Java_Linux/
 *.hprof
 hs_err_pid*.log
 
-# IDEs
+# IDEs & System temp
 .idea/
 .vscode/
 !.vscode/
@@ -22,6 +21,10 @@ hs_err_pid*.log
 !.vscode/settings.json
 .settings/
 **/.metadata/
+.temp/
+.cache/
+.DS_Store
+Thumbs.db
 
 # Android Studio
 local.properties
@@ -30,10 +33,6 @@ local.properties
 
 # Java compilado
 *.class
-
-# Archivos temporales del sistema
-.DS_Store
-Thumbs.db
 
 # Claves privadas
 *.pem
