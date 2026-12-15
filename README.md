@@ -2,21 +2,21 @@
 
 # 🚀 2º de Desarrollo de Aplicaciones Multiplataforma (DAM)
 
-### *Cuaderno de Bitácora, Prácticas, SDKs, Apuntes Teóricos y Proyectos Académicos Oficiales*
+### *Cuaderno Técnico Oficial • Repositorio Maestro de Prácticas, Arquitectura Multi-módulo, SDKs y Proyectos Avanzados*
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Activo_%26_Optimized-22c55e?style=for-the-badge&logo=git&logoColor=white" alt="Status"/>
-  <img src="https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"/>
-  <img src="https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white" alt="Gradle"/>
-  <img src="https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=android-studio&logoColor=white" alt="Android Studio"/>
+  <img src="https://img.shields.io/badge/Status-Producci%C3%B3n_%26_Optimizado-22c55e?style=for-the-badge&logo=git&logoColor=white" alt="Status"/>
+  <img src="https://img.shields.io/badge/Licencia-MIT-eab308?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"/>
+  <img src="https://img.shields.io/badge/Gradle-9.9%2B-02303A?style=for-the-badge&logo=gradle&logoColor=white" alt="Gradle"/>
+  <img src="https://img.shields.io/badge/Android_Studio-Jellyfish%2B-3DDC84?style=for-the-badge&logo=android-studio&logoColor=white" alt="Android Studio"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin"/>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C Language"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
+  <img src="https://img.shields.io/badge/Kotlin-2.0%2B-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin"/>
+  <img src="https://img.shields.io/badge/Java-OpenJDK_25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/C-POSIX-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C Language"/>
+  <img src="https://img.shields.io/badge/MySQL-Relational-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Git-Workflow-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
 </p>
 
 <br>
@@ -25,144 +25,133 @@
 
 <br>
 
-[📖 Descripción General](#-descripción-general-del-curso) •
-[📚 Asignaturas & Módulos](#-asignaturas-y-módulos-especializados-detallados) •
-[📱 Multimedia y Android](#-1-programación-multimedia-y-dispositivos-móviles-androidstudiocarlos) •
-[🗄️ Acceso a Datos](#-2-acceso-a-datos-accesoadatosjavi) •
-[⚙️ Servicios y Procesos](#-3-programación-de-servicios-y-procesos-programaciondeserviciosyporcesos_jesus) •
-[🎨 Interfaces de Escritorio](#-4-desarrollo-de-interfaces-disenointerfacesalex) •
-[🛠️ SDKs y Entornos](#-5-entornos-de-desarrollo-y-sdks-locales) •
+[📖 Resumen Ejecutivo](#-resumen-ejecutivo-y-objetivos-del-curso) •
+[🏗️ Arquitectura y Patrones](#-arquitectura-de-software-y-patrones-de-diseño) •
+[📚 Módulos Académicos](#-módulos-académicos-y-desglose-de-prácticas) •
+[💻 Ejemplos de Código](#-ejemplos-técnicos-y-fragmentos-de-código) •
+[🛠️ Requisitos y Entorno](#-requisitos-del-sistema-y-configuración-de-sdk) •
 [🌳 Árbol Estructural](#-árbol-estructural-completo) •
-[🚀 Guía de Compilación](#-guía-de-compilación-y-ejecución)
+[🚀 Guía de Compilación](#-guía-de-compilación-y-ejecución) •
+[👤 Autor](#-autor--contacto)
 
 </div>
 
 ---
 
-## 📖 Descripción General del Curso
+## 📖 Resumen Ejecutivo y Objetivos del Curso
 
-Bienvenido al **repositorio centralizado y unificado de 2º de Desarrollo de Aplicaciones Multiplataforma (DAM)**. Este espacio ha sido diseñado para albergar, estructurar y documentar todo el código fuente, las prácticas de laboratorio, los simulacros de examen, la documentación teórica en PDF y las herramientas de automatización desarrolladas durante el curso académico.
+Este repositorio centraliza todo el itinerario técnico, práctico y teórico de **2º de Desarrollo de Aplicaciones Multiplataforma (DAM)**. El propósito fundamental es consolidar competencias avanzadas en ingeniería de software, abarcando cuatro pilares tecnológicos esenciales:
 
-El repositorio está organizado siguiendo estándares profesionales de ingeniería de software, utilizando una estructura multi-módulo en Gradle, separación estricta de responsabilidades por asignaturas, gestión de entornos de desarrollo portables (SDKs locales para Windows y Linux) y control de versiones mediante Git.
-
----
-
-## 📊 Resumen Técnico y Arquitectura del Proyecto
-
-<table align="center" width="100%">
-  <thead>
-    <tr>
-      <th align="center">Módulo / Asignatura</th>
-      <th align="center">Directorio Raíz</th>
-      <th align="center">Tecnologías Clave</th>
-      <th align="center">Contenido Destacado</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><b>📱 Programación Multimedia</b></td>
-      <td align="center"><code>androidStudioCarlos/</code></td>
-      <td align="center">Kotlin, Jetpack Compose, XML, Gradle</td>
-      <td align="left">Apps Android multi-módulo (UD02: Calculadora, Dialogs, EditText, Layouts, MiAgenda, TextView, Notificaciones y módulo de simulacros <code>practicarparaexamen</code>).</td>
-    </tr>
-    <tr>
-      <td align="center"><b>🗄️ Acceso a Datos</b></td>
-      <td align="center"><code>accesoADatosJavi/</code></td>
-      <td align="center">JDBC, SQL, JAXB, DOM/SAX, I/O</td>
-      <td align="left">Conectividad a bases de datos relacionales, mapeo de XML con JAXB, manipulación de ficheros de texto (El Quijote) y exámenes oficiales.</td>
-    </tr>
-    <tr>
-      <td align="center"><b>⚙️ Servicios y Procesos</b></td>
-      <td align="center"><code>ProgramacionDeServiciosYPorcesos_Jesus/</code></td>
-      <td align="center">C (POSIX), Java Threads, Swing</td>
-      <td align="left">Multiproceso con <code>fork</code> y pipes en C, hilos concurrentes en Java, sincronización con <code>wait/notify</code> y máquina tragaperras interactiva.</td>
-    </tr>
-    <tr>
-      <td align="center"><b>🎨 Desarrollo de Interfaces</b></td>
-      <td align="center"><code>disenoInterfacesAlex/</code></td>
-      <td align="center">Java Swing, Eclipse</td>
-      <td align="left">Diseño y maquetación de aplicaciones de escritorio con Java Swing y gestión de eventos de usuario.</td>
-    </tr>
-    <tr>
-      <td align="center"><b>🛠️ SDKs y Entornos</b></td>
-      <td align="center"><code>SDK_AndroidStudio/</code> & <code>SDK_Java/</code></td>
-      <td align="center">OpenJDK 25, Android SDK</td>
-      <td align="left">Kits de desarrollo de software locales para Windows y Linux y scripts de automatización.</td>
-    </tr>
-  </tbody>
-</table>
+1. **Desarrollo Móvil Avanzado**: Creación de aplicaciones nativas Android utilizando **Kotlin**, **Jetpack Compose**, arquitectura de vistas tradicionales (`ConstraintLayout`, `XML Views`), gestión de estados, ciclos de vida de actividades y pruebas unitarias (`JUnit`, `Espresso`).
+2. **Acceso a Datos y Persistencia**: Conectividad a bases de datos relacionales vía **JDBC**, procesamiento, validación y serialización de estructuras **XML** mediante la API **JAXB** y parsers DOM/SAX, además de operaciones complejas de E/S en flujos de ficheros Java.
+3. **Programación de Servicios, Procesos y Redes**: Desarrollo concurrente y paralelo mediante la gestión de hilos en Java, patrones de sincronización (`wait`/`notify`), sockets de red, y programación a bajo nivel en C (`fork`, tuberías POSIX y gestión de procesos).
+4. **Desarrollo de Interfaces de Escritorio**: Construcción de interfaces gráficas interactivas con **Java Swing** y herramientas RAD (Eclipse / IntelliJ IDEA).
 
 ---
 
-## 📚 Asignaturas y Módulos Especializados (Detalle Exhaustivo)
+## 🏗️ Arquitectura de Software y Patrones de Diseño
 
-<details open>
-<summary><b>📱 1. Programación Multimedia y Dispositivos Móviles (`androidStudioCarlos/`)</b></summary>
+El repositorio está diseñado bajo una **arquitectura multi-módulo desacoplada**, facilitando la reutilización de código, el aislamiento de dependencias y la portabilidad entre sistemas operativos (Windows y Linux):
 
-<br>
-
-Este módulo contiene el desarrollo completo de aplicaciones móviles para la plataforma Android, configuradas con Gradle, soporte para **Java 17**, y librerías actualizadas (`AppCompat 1.7.0`, `Material 1.11.0`, `ConstraintLayout 2.2.1`):
-
-- **`:practicarparaexamen`**: Módulo integral de preparación y simulacros de examen Android. Incluye actividades personalizadas, flujos de navegación y estructuras de layouts optimizadas.
-- **`:UD02_Calculadora`**: Aplicación de calculadora nativa desarrollada en Java/Kotlin. Implementa lógica aritmética robusta, validación de estados en pantalla y tests unitarios automatizados (`testDebugUnitTest`).
-- **`:UD02_Dialogs` & `:UD02_Notificaciones`**: Ejercicios prácticos sobre la creación de cuadros de diálogo modales, alertas personalizadas y el lanzamiento de notificaciones push locales en Android.
-- **`:UD02_EditText` & `:UD02_TextView`**: Gestión avanzada de componentes de texto, captura de entradas de usuario, formateo dinámico y restricciones de entrada.
-- **`:UD02_Layouts` & `:UD02_Layouts_y_TextView`**: Maquetación profesional de interfaces empleando `ConstraintLayout`, `LinearLayout`, `FrameLayout` y optimización de jerarquías de vistas.
-- **`:UD02_MiAgenda`**: Aplicación completa de gestión de contactos y eventos personales, acompañada de documentación teórica en formato `.pdf` y `.odt`.
-
-</details>
-
-<details>
-<summary><b>🗄️ 2. Acceso a Datos (`accesoADatosJavi/`)</b></summary>
-
-<br>
-
-Agrupa todos los mecanismos de persistencia, consulta y serialización de información:
-- **`BaseDatos/`**: Prácticas enfocadas en la conectividad JDBC con bases de datos relacionales (MySQL/SQLite). Contiene desde el ejercicio 05 hasta el 11, simulacros de examen y el examen oficial resuelto.
-- **`XML/`**: Procesamiento de ficheros XML, validación de esquemas, uso de parsers DOM y SAX, y mapeo avanzado de objetos Java a XML mediante la API **JAXB** (`ejerciciosPracticarJAXB/` con los subproyectos `ejercicioUno` de vehículos y `ejercicioDos` de empleados, además del examen de *Stardew Valley*).
-- **`Ficheros/`**: Prácticas de E/S en Java utilizando flujos de caracteres y bytes (`FileReader`, `BufferedReader`, `PrintWriter`), procesando archivos auxiliares como `origen.txt`, `numeros.txt` y el análisis de la obra completa `elquijote.txt`.
-- **`examenJavi/`**: Estructuras y soluciones para exámenes prácticos de SQL y XML.
-- **`componentesDeAccesoDeDatos/` & Apuntes**: Unidades didácticas oficiales en PDF (`2_UD_Ficheros.pdf`, `3_UD_Bases_de_datos_relacionales.pdf`, `4_UD_XML.pdf`).
-
-</details>
-
-<details>
-<summary><b>⚙️ 3. Programación de Servicios y Procesos (`ProgramacionDeServiciosYPorcesos_Jesus/`)</b></summary>
-
-<br>
-
-Estudio de la concurrencia, la programación multihilo, la gestión de procesos a bajo nivel y las comunicaciones en red:
-- **`programacionMultiproceso/` & `ApartadosDeC/`**: Programas desarrollados en lenguaje C bajo estándares POSIX. Incluyen la creación de procesos con llamadas al sistema `fork()`, comunicación entre procesos mediante tuberías (`pipes`), y scripts ejecutables tanto en Bash (`ejecutar-c.sh`) como en PowerShell (`ejecutar-c.ps1`).
-- **`ejerciciosMultihilo/` & `waitNotifyAll/`**: Creación, ciclo de vida y sincronización de hilos en Java. Implementación de patrones de exclusión mutua, monitores y el mecanismo clásico `wait()` / `notifyAll()`.
-- **`maquinaTragaperras/`**: Simulación interactiva avanzada desarrollada en Java Swing donde múltiples hilos controlan de forma concurrente el giro independiente de los rodillos gráficos y la lógica de premios.
-- **`examenJesusC/` & `practicaTresJesus/`**: Prácticas evaluables y exámenes en C (`trabajador.c`, `concurso.c`).
-- **Apuntes Teóricos**: Guías completas en PDF sobre planificación de procesos (`t1-planificacionProcesos.pdf`), programación de servicios, sockets TCP/IP (`sockets.pdf`) y programación segura.
-
-</details>
-
-<details>
-<summary><b>🎨 4. Desarrollo de Interfaces (`disenoInterfacesAlex/`)</b></summary>
-
-<br>
-
-- **`eclipseSwing/DemoSwing/`**: Proyecto de escritorio desarrollado originalmente en el entorno Eclipse. Implementa interfaces gráficas basadas en **Java Swing**, gestión de componentes visuales (paneles, tablas, botones) y manejo de eventos orientados a objetos.
-
-</details>
-
-<details>
-<summary><b>🛠️ 5. Entornos de Desarrollo y SDKs Locales</b></summary>
-
-<br>
-
-- **`SDK_AndroidStudio/`**: Plataformas de compilación (`platforms/android-34`, `android-35`, `android-36`), emuladores y herramientas de compilación (`build-tools`).
-- **`SDK_Java/` & `SDK_Java_Windows/`**: Distribuciones locales de OpenJDK (JDK 25 / Eclipse Temurin) preparadas para garantizar la portabilidad total del entorno de desarrollo sin dependencias globales en el sistema operativo.
-- **`instalar_sdk_java_linux.sh`**: Script automatizado para la descarga y configuración del JDK en sistemas operativos basados en Linux.
-
-</details>
+- **Gradle Multi-Project / Composite Builds**: Cada subproyecto Android y Java funciona de manera autónoma con su propio `build.gradle.kts`, `settings.gradle.kts` y Gradle Wrapper, garantizando compilaciones estables y reproducibles.
+- **Estandarización de SDKs (`local.properties`)**: Configuración centralizada de las rutas del SDK de Android (`C:\Android\Sdk`) y de los entornos de ejecución OpenJDK (JDK 25 portable), eliminando conflictos de variables de entorno.
+- **Separación de Responsabilidades**: Estructura MVC / MVVM en los módulos de Android y separación estricta entre lógica de negocio, persistencia de datos e interfaces gráficas.
 
 ---
 
-## 🌳 Árbol Estructural Completo del Proyecto
+## 📚 Módulos Académicos y Desglose de Prácticas
+
+### 📱 1. Programación Multimedia y Dispositivos Móviles (`androidStudioCarlos/`)
+Proyectos Android multi-módulo optimizados con Java 17 y dependencias modernas (`AppCompat 1.7.0`, `Material 1.11.0`, `ConstraintLayout 2.2.1`):
+- **`:practicarparaexamen`**: Módulo de simulación y repaso intensivo para pruebas prácticas.
+- **`:UD02_Calculadora`**: Calculadora nativa con lógica aritmética, manejo de eventos y tests unitarios verificados (`BUILD SUCCESSFUL`).
+- **`:UD02_Dialogs` & `:UD02_Notificaciones`**: Creación de alertas modales, diálogos personalizados y notificaciones push locales.
+- **`:UD02_EditText` & `:UD02_TextView`**: Manipulación de campos de entrada, validación de formularios y renderizado de texto.
+- **`:UD02_Layouts`**: Maquetación avanzada empleando `ConstraintLayout`, `LinearLayout` y jerarquías adaptativas.
+- **`:UD02_MiAgenda`**: Aplicación de gestión de contactos con documentación teórica adjunta (`.pdf` y `.odt`).
+- **`:myApplicationMadedByAI`**: Aplicación complementaria de academia, cuestionarios y gestión de modelos de datos.
+
+### 🗄️ 2. Acceso a Datos (`accesoADatosJavi/`)
+Mecanismos de persistencia relacional y documental:
+- **`BaseDatos/`**: Prácticas de JDBC y SQL (Ejercicios 05 al 11, simulacros de examen y examen oficial).
+- **`XML/`**: Procesamiento XML, DOM, SAX y mapeo JAXB (`ejerciciosPracticarJAXB/` con `ejercicioUno` - Vehículos y `ejercicioDos` - Empleados, además del examen de *Stardew Valley*).
+- **`Ficheros/`**: Operaciones de E/S en Java, flujos de caracteres/bytes y análisis de ficheros masivos como `elquijote.txt`.
+- **`examenJavi/`**: Pruebas oficiales resueltas de SQL y XML.
+- **Teoría**: Apuntes oficiales (`2_UD_Ficheros.pdf`, `3_UD_Bases_de_datos_relacionales.pdf`, `4_UD_XML.pdf`).
+
+### ⚙️ 3. Programación de Servicios y Procesos (`ProgramacionDeServiciosYPorcesos_Jesus/`)
+Concurrencia, hilos y sistemas operativos:
+- **`programacionMultiproceso/` & `ApartadosDeC/`**: Programas en C (POSIX) con llamadas al sistema `fork()`, tuberías (`pipes`), y scripts de automatización en Bash y PowerShell.
+- **`ejerciciosMultihilo/` & `waitNotifyAll/`**: Sincronización avanzada de hilos en Java, monitores y exclusión mutua.
+- **`maquinaTragaperras/`**: Simulación interactiva en Java Swing controlada por múltiples hilos concurrentes.
+- **Teoría**: Guías de sockets TCP/IP, planificación de procesos y seguridad (`sockets.pdf`, `gestion-servicios.pdf`, etc.).
+
+### 🎨 4. Desarrollo de Interfaces (`disenoInterfacesAlex/`)
+- **`eclipseSwing/DemoSwing/`**: Aplicación de escritorio Java Swing desarrollada en Eclipse para maquetación de interfaces y eventos.
+
+### 🛠️ 5. SDKs y Entornos (`SDK_AndroidStudio/` & `SDK_Java/`)
+- Kits de desarrollo locales para Windows y Linux y scripts de automatización (`instalar_sdk_java_linux.sh`).
+
+---
+
+## 💻 Ejemplos Técnicos y Fragmentos de Código
+
+### A. Concurrencia y Sincronización en Java (PSP)
+```java
+public class MonitorEjemplo {
+    private boolean turno = false;
+
+    public synchronized void tareaProductor() throws InterruptedException {
+        while (turno) {
+            wait();
+        }
+        System.out.println("Productor ejecutando...");
+        turno = true;
+        notifyAll();
+    }
+}
+```
+
+### B. Mapeo Objeto-XML con JAXB (Acceso a Datos)
+```java
+@XmlRootElement(name = "empleado")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class Empleado {
+    private String nombre;
+    private double salario;
+
+    // Getters, setters y constructores
+}
+```
+
+### C. Creación de Procesos con Fork en C (PSP)
+```c
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0) {
+        printf("Proceso Hijo (PID: %d)\n", getpid());
+    } else if (pid > 0) {
+        printf("Proceso Padre (PID: %d)\n", getpid());
+    }
+    return 0;
+}
+```
+
+---
+
+## 🛠️ Requisitos del Sistema y Configuración de SDK
+
+- **IDE Principal**: Android Studio (Jellyfish / Iguana o superior) y IntelliJ IDEA Ultimate / VS Code.
+- **Kit de Desarrollo**: OpenJDK 25 (Eclipse Temurin) configurado mediante los SDKs locales del repositorio.
+- **Gradle**: Gradle 9.x con soporte para Gradle Wrapper en cada subproyecto.
+- **Compilador C**: GCC o Clang (para los programas POSIX de PSP).
+
+---
+
+## 🌳 Árbol Estructural Completo
 
 ```text
 00_DAM/
@@ -199,30 +188,6 @@ Estudio de la concurrencia, la programación multihilo, la gestión de procesos 
 ├── ⚖️ LICENSE                                           # Licencia MIT
 └── 📘 README.md                                         # Documentación principal del repositorio
 ```
-
----
-
-## 🌿 Gestión de Ramas & Git Workflow
-
-El control de versiones se gestiona mediante un flujo estructurado para garantizar la estabilidad y limpieza del repositorio:
-
-```mermaid
-gitGraph
-    commit id: "Init Repo"
-    branch organizacion-proyecto
-    checkout organizacion-proyecto
-    commit id: "Android SDK & Gradle Harmonization"
-    commit id: "Professional README & Audit Report"
-    commit id: "Dependency Upgrades (Java 17, Material 1.11)"
-    checkout main
-    merge organizacion-proyecto id: "Merge Prod"
-    commit id: "Stable Release"
-```
-
-| Rama | Propósito Principal |
-| :--- | :--- |
-| **`main`** | Rama principal estable con las entregas oficiales y proyectos limpios. |
-| **`organizacion-proyecto`** | Rama de trabajo avanzada con optimizaciones estructurales, SDKs integrados y dependencias actualizadas al día. |
 
 ---
 
