@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.UD02_Fragmentos" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+</resources>

@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">UD02_Fragmentos</string>
+    <string name="main_title">UD02 - Actividad 10: Fragmentos</string>
+
+    <string name="btn_ejercicio1">Ejercicio 1: Fragmentos XML</string>
+    <string name="btn_ejercicio2">Ejercicio 2: Fragmentos Java (Add)</string>
+    <string name="btn_ejercicio3">Ejercicio 3: Intercambio Fragmentos (Replace)</string>
+
+    <string name="text_fragment1">Fragmento 1</string>
+    <string name="text_fragment2">Fragmento 2</string>
+    <string name="btn_saludar">Saludar</string>
+
+    <string name="toast_fragment1">¡Hola desde el fragmento 1!</string>
+    <string name="toast_fragment2">¡Hola desde el fragmento 2!</string>
+
+    <string name="title_ejercicio1">Ejercicio 1: Estáticos mediante XML</string>
+    <string name="title_ejercicio2">Ejercicio 2: Dinámicos mediante Java (add)</string>
+    <string name="title_ejercicio3">Ejercicio 3: Intercambio mediante Java (replace)</string>
+
+    <string name="btn_cambiar_fragmento">Cambiar fragmento</string>
+</resources>

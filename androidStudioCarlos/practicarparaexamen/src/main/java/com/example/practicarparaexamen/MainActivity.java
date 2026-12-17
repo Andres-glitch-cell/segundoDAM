@@ -2,7 +2,6 @@ package com.example.practicarparaexamen;
 
 import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
-import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.TimePickerDialog;
@@ -10,19 +9,15 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.ContextMenu;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
-import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationCompat;
@@ -88,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
         registerForContextMenu(tvMensaje);
 
         btnSaludar.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("SetTextI18n")
             @Override
             public void onClick(View view) {
                 String nombre = etNombre.getText().toString();
@@ -192,7 +188,9 @@ public class MainActivity extends AppCompatActivity {
                 int horaActual = calendario.get(Calendar.HOUR_OF_DAY);
                 int minutoActual = calendario.get(Calendar.MINUTE);
 
-                TimePickerDialog timerPicker = new TimePickerDialog(MainActivity.this, new TimePickerDialog.OnTimeSetListener() {
+                TimePickerDialog timerPicker = new TimePickerDialog(
+                        MainActivity.this, new TimePickerDialog.OnTimeSetListener() {
+                    @SuppressLint({"DefaultLocale", "SetTextI18n"})
                     @Override
                     public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
                         tvHora.setText("Hora seleccionada: " + hourOfDay + ":" + String.format("%02d", minute));
@@ -237,6 +235,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnContador = findViewById(R.id.btnContador);
         TextView tvContador = findViewById(R.id.tvContador);
         btnContador.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("SetTextI18n")
             @Override
             public void onClick(View view) {
                 contador++;
