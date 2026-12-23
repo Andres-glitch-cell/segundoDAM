@@ -6,116 +6,31 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".MainActivity">
-
+    
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/holaAndroid"
+        android:textSize="25sp">
+    </TextView>
+    
     <EditText
-        android:id="@+id/etNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Escribe tu nombre" />
+        android:hint="@string/etEscribeTuNombre">
+    </EditText>
 
     <Button
-        android:id="@+id/btnSaludar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Saludar" />
-
-    <TextView
-        android:id="@+id/tvMensaje"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:textSize="10sp">
-
-    </TextView>
-
-    <Button
-        android:id="@+id/btnBorrar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Borrar Nombre">
-
-    </Button>
-
-    <Button
-        android:id="@+id/btnFecha"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Elegir fecha">
-
+        android:text="@string/btnSaludar">
     </Button>
 
     <TextView
-        android:id="@+id/tvFecha"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Fecha seleccionada: ninguna"
-        android:textSize="18sp">
-
+        android:textSize="20sp"
+        android:layout_marginTop="30dp">
     </TextView>
-
-    <Button
-        android:id="@+id/btnHora"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Elegir Hora:">
-
-    </Button>
-
-    <TextView
-        android:id="@+id/tvHora"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Hora seleccionada: ninguna"
-        android:textSize="18sp">
-
-    </TextView>
-
-    <Button
-        android:id="@+id/btnNotificacion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Abrir Página Web" />
-
-    <TextView
-        android:id="@+id/tvResultado"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Resultado del menú"
-        android:textSize="18sp" />
-
-    <TextView
-        android:id="@+id/tvContador"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:text="Contador de clicks: 0"
-        android:textSize="22sp">
-
-    </TextView>
-
-    <Button
-        android:id="@+id/btnContador"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pulsar">
-
-    </Button>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <Button
-            android:id="@+id/btnMostrarDialogo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Mostrar diálogo" />
-    </LinearLayout>
 
 </LinearLayout>
